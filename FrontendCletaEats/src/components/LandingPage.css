@@ -1,0 +1,222 @@
+/* ===================================
+   LANDING PAGE - CletaEats
+   Fully responsive with viewport units
+   =================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+.landing-container {
+  min-height: 100vh;
+  height: 100vh;
+  background-color: #4a4b38;
+  color: white;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---- HEADER / LOGO ---- */
+.landing-header {
+  padding: clamp(1rem, 2vh, 1.5rem) clamp(1.5rem, 4vw, 4rem);
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-icon {
+  width: clamp(28px, 3vw, 44px);
+  height: clamp(28px, 3vw, 44px);
+}
+
+.logo-text {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* ---- HERO SECTION ---- */
+.hero-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(1.5rem, 4vw, 4rem);
+  position: relative;
+  z-index: 1;
+  gap: 0; /* No gap - let image overlap/sit tight */
+  overflow: hidden;
+}
+
+.hero-content {
+  flex: 0 0 50%;
+  z-index: 2;
+  position: relative;
+}
+
+/* ---- TITLE TYPOGRAPHY ---- */
+.hero-title {
+  /* Scales fluidly: min 48px, preferred 8vw, max 130px */
+  font-size: clamp(48px, 8vw, 130px);
+  font-weight: 900;
+  line-height: 0.9;
+  margin-bottom: clamp(1rem, 2vh, 2rem);
+  letter-spacing: clamp(-3px, -0.4vw, -5px);
+  color: #ffffff;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.15);
+}
+
+.hero-title-italic {
+  font-style: italic;
+  display: block;
+}
+
+/* ---- SUBTITLE ---- */
+.hero-subtitle {
+  font-size: clamp(14px, 1.2vw, 18px);
+  line-height: 1.4;
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+  max-width: 480px;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---- BUTTONS ---- */
+.hero-buttons {
+  display: flex;
+  gap: clamp(0.8rem, 1.5vw, 1.2rem);
+}
+
+.btn {
+  padding: clamp(0.5rem, 1vh, 0.8rem) clamp(1.2rem, 2vw, 2rem);
+  font-size: clamp(0.7rem, 0.9vw, 0.85rem);
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  text-decoration: none;
+  text-align: center;
+  border: 3px solid #b8d432;
+  background-color: #00897b;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 137, 123, 0.35);
+  background-color: #00a693;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ---- HERO IMAGE ---- */
+.hero-image-container {
+  flex: 0 0 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  /* Let image bleed off the right side */
+  margin-right: clamp(-4rem, -4vw, -2rem);
+  /* Pull image closer to text by negative left margin */
+  margin-left: -2vw;
+}
+
+.hero-image {
+  width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  /* CSS mask to fade edges into background seamlessly */
+  -webkit-mask-image: 
+    linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-composite: destination-in;
+  mask-image: 
+    linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ---- RESPONSIVE: TABLETS ---- */
+@media (max-width: 1024px) {
+  .hero-content {
+    flex: 0 0 55%;
+  }
+  .hero-image-container {
+    flex: 0 0 45%;
+    margin-left: -1vw;
+  }
+}
+
+/* ---- RESPONSIVE: MOBILE ---- */
+@media (max-width: 768px) {
+  .landing-container {
+    height: auto;
+    min-height: 100vh;
+  }
+  .hero-section {
+    flex-direction: column;
+    padding: 0 1.5rem 2rem;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .hero-content {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-title {
+    font-size: clamp(42px, 12vw, 70px);
+    letter-spacing: -2px;
+  }
+  .hero-subtitle {
+    margin: 0 auto clamp(1rem, 2vh, 2rem);
+  }
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    max-width: 280px;
+  }
+  .hero-image-container {
+    flex: none;
+    width: 85%;
+    margin-right: 0;
+    margin-left: 0;
+    justify-content: center;
+  }
+  .hero-image {
+    max-height: 40vh;
+  }
+}
+
+/* ---- RESPONSIVE: VERY SMALL ---- */
+@media (max-width: 480px) {
+  .landing-header {
+    padding: 0.8rem 1rem;
+  }
+  .hero-title {
+    font-size: 38px;
+    letter-spacing: -1.5px;
+  }
+  .hero-subtitle {
+    font-size: 13px;
+  }
+  .hero-image-container {
+    width: 95%;
+  }
+}

@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">CletaEats</string>
+    <string name="slogan">Tu delivery de confianza</string>
+
+    <!-- Auth Labels -->
+    <string name="label_email">EMAIL</string>
+    <string name="label_password">CONTRASEÑA</string>
+    <string name="label_nombre">NOMBRE</string>
+    <string name="label_identificacion">IDENTIFICACIÓN</string>
+    <string name="label_telefono">NÚMERO TELEFÓNICO</string>
+
+    <!-- Auth Buttons -->
+    <string name="btn_login">Log in</string>
+    <string name="btn_create_account">Crear cuenta</string>
+    <string name="btn_already_have_account">¿Ya tienes cuenta? Inicia sesión</string>
+
+    <!-- Errors -->
+    <string name="err_required_fields">Todos los campos son obligatorios</string>
+    <string name="err_invalid_email">Formato de correo inválido</string>
+    <string name="err_network">Error de conexión con el servidor</string>
+</resources>
